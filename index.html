@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>hey, we got married</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF6EC;
+    --cream-soft: #F3ECDE;
+    --ink: #223A6B;
+    --blue: #2E4E8C;
+    --blue-mid: #5D80BE;
+    --blue-pale: #B9D0EC;
+    --blue-faint: #E4EDF8;
+    --shadow: rgba(34, 58, 107, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body{
+    background: radial-gradient(ellipse at top, #ffffff 0%, var(--cream) 55%, #EFE7D6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  .scene{
+    width: min(88vw, 380px);
+    aspect-ratio: 0.72;
+    perspective: 2400px;
+    position: relative;
+  }
+
+  .card{
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---------- inside spread (always present, revealed as cover opens) ---------- */
+  .inside{
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: var(--cream);
+    box-shadow: 0 18px 50px var(--shadow), inset 0 0 0 1px rgba(34,58,107,0.06);
+    display: flex;
+    overflow: hidden;
+  }
+
+  .inside-left{
+    flex: 1;
+    position: relative;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 27px, rgba(34,58,107,0.05) 27px 28px),
+      var(--cream);
+    border-right: 1px dashed var(--blue-pale);
+  }
+  .inside-left::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(34,58,107,0.10), transparent 40%);
+    pointer-events: none;
+  }
+  .inside-left .mark{
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(11px, 2.6vw, 13px);
+    color: var(--blue-pale);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .inside-right{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8% 6%;
+    position: relative;
+  }
+  .inside-right::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(270deg, rgba(34,58,107,0.08), transparent 40%);
+    pointer-events: none;
+  }
+
+  .names{
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .names .first{
+    display: block;
+    font-size: clamp(26px, 7.2vw, 34px);
+    font-weight: 600;
+  }
+  .names .amp{
+    display: block;
+    font-size: clamp(20px, 5.6vw, 26px);
+    font-style: italic;
+    font-weight: 500;
+    margin: 4px 0;
+    color: var(--blue-mid);
+  }
+  .names .second{
+    display: block;
+    font-size: clamp(26px, 7.2vw, 34px);
+    font-weight: 600;
+  }
+
+  .note{
+    margin-top: 14px;
+    font-size: clamp(13px, 3.4vw, 15px);
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 3.4em;
+  }
+
+  .cursor{
+    display: inline-block;
+    width: 1px;
+    margin-left: 1px;
+    border-right: 2px solid currentColor;
+    animation: blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink{ 50% { border-color: transparent; } }
+
+  /* ---------- cover (the page that flips open) ---------- */
+  .cover{
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.3s cubic-bezier(0.65, 0, 0.34, 1);
+    cursor: pointer;
+    z-index: 5;
+  }
+  .cover.open{
+    transform: rotateY(-172deg);
+  }
+
+  .cover-face{
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px var(--shadow);
+    background: var(--cream);
+  }
+
+  .cover-front{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8%;
+  }
+
+  .cover-back{
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--blue-faint), var(--cream-soft));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-back .monogram{
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(15px, 4vw, 18px);
+    color: var(--blue-pale);
+    letter-spacing: 0.06em;
+  }
+
+  .headline{
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    line-height: 0.95;
+  }
+  .headline .l1{
+    font-size: clamp(46px, 13vw, 64px);
+    font-weight: 700;
+  }
+  .headline .l2{
+    font-size: clamp(18px, 5vw, 22px);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--blue-mid);
+    margin: 2px 0 4px;
+  }
+  .headline .l3{
+    font-size: clamp(52px, 15vw, 74px);
+    font-weight: 600;
+  }
+  .headline .l4{
+    font-size: clamp(46px, 13vw, 64px);
+    font-weight: 600;
+  }
+  .headline .line{ min-height: 1em; }
+
+  .hint{
+    position: absolute;
+    bottom: 6%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(12px, 3.2vw, 14px);
+    letter-spacing: 0.08em;
+    color: var(--blue-mid);
+    opacity: 0.85;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:.5; transform: translateY(0);} 50%{ opacity:1; transform: translateY(-3px);} }
+
+  .close-hint{
+    position: absolute;
+    top: 4%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(11px, 3vw, 12px);
+    color: var(--blue-pale);
+    opacity: 0;
+    transition: opacity 0.6s ease 0.6s;
+    pointer-events: none;
+  }
+  .scene.opened .close-hint{ opacity: 0.9; }
+
+  /* ---------- hand-drawn decoration ---------- */
+  .deco{
+    position: absolute;
+    stroke: var(--blue-mid);
+    fill: none;
+    opacity: 0.55;
+    animation: bob 5s ease-in-out infinite;
+  }
+  .deco.filled{ fill: var(--blue-pale); stroke: none; }
+  .deco.solid{ fill: var(--blue); stroke: none; opacity: 0.7; }
+  @keyframes bob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-5px);} }
+
+  @media (prefers-reduced-motion: reduce){
+    .cover{ transition-duration: 0.4s; }
+    .deco, .hint{ animation: none; }
+    .cursor{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="card">
+
+    <div class="inside">
+      <div class="inside-left">
+        <span class="mark">est. 2026</span>
+      </div>
+      <div class="inside-right">
+        <div class="names">
+          <span class="first" id="name1"></span>
+          <span class="amp" id="amp"></span>
+          <span class="second" id="name2"></span>
+        </div>
+        <div class="note" id="note"></div>
+      </div>
+    </div>
+
+    <div class="cover" id="cover">
+      <div class="cover-face cover-front">
+        <svg class="deco" style="top:4%; left:6%; width:15%;" viewBox="0 0 100 100" stroke-width="4"><path d="M50 88 C10 60 8 30 30 20 C42 15 50 28 50 28 C50 28 58 15 70 20 C92 30 90 60 50 88 Z"/></svg>
+        <svg class="deco filled" style="top:34%; left:4%; width:11%; animation-delay:.4s" viewBox="0 0 100 100"><path d="M50 90 C15 65 12 38 32 26 C42 20 50 32 50 32 C50 32 58 20 68 26 C88 38 85 65 50 90 Z"/></svg>
+        <svg class="deco solid" style="top:8%; right:8%; width:9%; animation-delay:.8s" viewBox="0 0 100 100"><path d="M50 92 C18 68 15 42 34 30 C43 25 50 36 50 36 C50 36 57 25 66 30 C85 42 82 68 50 92 Z"/></svg>
+        <svg class="deco" style="top:62%; right:5%; width:8%; animation-delay:1.2s" viewBox="0 0 100 100" stroke-width="5"><path d="M50 5 L57 43 L95 50 L57 57 L50 95 L43 57 L5 50 L43 43 Z"/></svg>
+        <svg class="deco" style="top:2%; left:36%; width:34%; animation-delay:.2s" viewBox="0 0 300 60" stroke-width="3"><path d="M20 30 C60 5 90 5 130 20 C140 24 150 24 150 24 C150 24 160 24 170 20 C210 5 240 5 280 30 C260 40 240 34 230 40 M150 24 C150 24 130 8 108 12 C130 26 150 24 150 24 C150 24 170 8 192 12 C170 26 150 24 150 24 Z"/></svg>
+
+        <div class="headline">
+          <div class="line l1" id="line1"></div>
+          <div class="line l2" id="line2"></div>
+          <div class="line l3" id="line3"></div>
+          <div class="line l4" id="line4"></div>
+        </div>
+
+        <div class="hint" id="hint">tap to open</div>
+      </div>
+      <div class="cover-face cover-back">
+        <span class="monogram">you're invited to read on</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="close-hint">tap to close</div>
+</div>
+
+<script>
+(function(){
+  // ---- editable content ----
+  var COVER_LINES = [
+    { el: 'line1', text: 'hey,' },
+    { el: 'line2', text: 'we' },
+    { el: 'line3', text: 'got' },
+    { el: 'line4', text: 'married' }
+  ];
+  var NAME1 = 'Alex';
+  var AMP = '&';
+  var NAME2 = 'Grace';
+  var NOTE = 'Thank you for being part of our story. We can\u2019t wait to celebrate with you.';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scene = document.getElementById('scene');
+  var cover = document.getElementById('cover');
+  var hint = document.getElementById('hint');
+  var opened = false;
+  var insideTyped = false;
+
+  function typeInto(el, text, speed, onDone){
+    if (reduceMotion){ el.textContent = text; if (onDone) onDone(); return; }
+    var i = 0;
+    var cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    el.textContent = '';
+    el.appendChild(cursor);
+    var iv = setInterval(function(){
+      i++;
+      el.textContent = text.slice(0, i);
+      el.appendChild(cursor);
+      if (i >= text.length){
+        clearInterval(iv);
+        setTimeout(function(){ cursor.remove(); if (onDone) onDone(); }, 350);
+      }
+    }, speed);
+  }
+
+  function typeCover(){
+    var idx = 0;
+    function next(){
+      if (idx >= COVER_LINES.length) return;
+      var item = COVER_LINES[idx];
+      var el = document.getElementById(item.el);
+      typeInto(el, item.text, 85, function(){
+        idx++;
+        setTimeout(next, 220);
+      });
+    }
+    next();
+  }
+
+  function typeInside(){
+    if (insideTyped) return;
+    insideTyped = true;
+    var n1 = document.getElementById('name1');
+    var amp = document.getElementById('amp');
+    var n2 = document.getElementById('name2');
+    var note = document.getElementById('note');
+    typeInto(n1, NAME1, 70, function(){
+      typeInto(amp, AMP, 120, function(){
+        typeInto(n2, NAME2, 70, function(){
+          setTimeout(function(){ typeInto(note, NOTE, 28); }, 300);
+        });
+      });
+    });
+  }
+
+  function toggle(){
+    opened = !opened;
+    cover.classList.toggle('open', opened);
+    scene.classList.toggle('opened', opened);
+    hint.style.opacity = opened ? '0' : '';
+    if (opened){
+      setTimeout(typeInside, reduceMotion ? 0 : 750);
+    }
+  }
+
+  cover.addEventListener('click', toggle);
+
+  window.addEventListener('load', function(){
+    setTimeout(typeCover, 300);
+  });
+})();
+</script>
+
+</body>
+</html>
